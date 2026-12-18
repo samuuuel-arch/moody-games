@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090514">
+<meta name="description" content="Moody Games - Spiele deine Lieblingsgames direkt im Browser!">
+<title>Moody Games | Play Something Different</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090514;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px 6%;display:flex;align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #302044;
+ background:#10091d;
+ position:sticky;top:0;z-index:5;
+}
+.logo{font-size:25px;font-weight:900;color:#d58aff}
+.logo span{color:white}
+nav a{color:#ddd;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{
+ padding:75px 20px 65px;text-align:center;
+ background:radial-gradient(ellipse at center,#41126a 0%,#180a2c 45%,#090514 100%);
+}
+.hero h1{font-size:clamp(38px,8vw,68px);margin:0 0 15px}
+.hero h1 span{color:#d58aff;text-shadow:0 0 25px #a000ff}
+.hero p{color:#c8b7dc;font-size:17px}
+.tag{
+ display:inline-block;border:1px solid #a34ce8;
+ padding:8px 14px;border-radius:30px;
+ color:#dca7ff;font-size:12px;margin-bottom:20px;
+}
+.section{padding:40px 6%}
+.section h2{font-size:27px}
+.section h2 span{color:#c77cff}
+.games{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:22px;margin-top:25px;
+}
+.card{
+ background:linear-gradient(145deg,#211234,#120a20);
+ border:1px solid #493064;border-radius:18px;
+ overflow:hidden;transition:.2s;
+}
+.card:hover{transform:translateY(-5px);border-color:#c77cff}
+.game-art{
+ height:155px;display:flex;align-items:center;
+ justify-content:center;
+ background:radial-gradient(circle,#63258a,#1a0c2c);
+ font-size:70px;
+}
+.card-content{padding:18px}
+.card h3{margin:0 0 8px;font-size:21px}
+.card p{color:#bcaacb;font-size:13px;line-height:1.5}
+.play{
+ background:linear-gradient(90deg,#8c27d9,#bd55ff);
+ border:0;border-radius:9px;color:white;
+ padding:12px 20px;font-weight:bold;
+ cursor:pointer;width:100%;font-size:14px;
+}
+.play:hover{filter:brightness(1.2)}
+.soon{opacity:.65}
+.about{
+ background:#140b21;border-top:1px solid #302044;
+ border-bottom:1px solid #302044;text-align:center;
+ padding:45px 20px;
+}
+.about p{color:#c3b4d2;line-height:1.7;max-width:550px;margin:auto}
+footer{text-align:center;padding:25px;color:#8f7e9f;font-size:12px}
+#player{
+ display:none;position:fixed;inset:0;z-index:20;
+ background:#090514;overflow:auto;padding:15px;
+}
+.player-top{
+ display:flex;justify-content:space-between;
+ align-items:center;max-width:500px;margin:0 auto 15px;
+}
+.close{
+ background:#35134c;color:white;border:1px solid #a34ce8;
+ padding:10px 15px;border-radius:9px;font-weight:bold;
+}
+.game-box{max-width:420px;margin:auto;text-align:center}
+.game-box canvas{
+ display:block;width:100%;height:auto;
+ border:2px solid #bd55ff;border-radius:13px;
+ box-shadow:0 0 25px #9b00ff;
+ touch-action:none;
+}
+.game-hint{color:#bda6d5;font-size:12px;margin:12px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">MOODY<span> GAMES</span></div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#games">Games</a>
+  <a href="#about">Über uns</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <div class="tag">YOUR GAMING DESTINATION</div>
+ <h1>WELCOME TO <span>MOODY GAMES</span></h1>
+ <p>Deine Spiele. Deine Welt. Direkt im Browser.</p>
+</section>
+
+<section class="section" id="games">
+ <h2>ENTDECKE <span>UNSERE SPIELE</span></h2>
+
+ <div class="games">
+  <div class="card">
+   <div class="game-art">🐤</div>
+   <div class="card-content">
+    <h3>Goofy Bird</h3>
+    <p>Fliege durch die Röhren, sammle Punkte und knacke deinen Highscore!</p>
+    <button class="play" onclick="openGame()">JETZT SPIELEN →</button>
+   </div>
+  </div>
+
+  <div class="card soon">
+   <div class="game-art">🏎️</div>
+   <div class="card-content">
+    <h3>Moody Racing</h3>
+    <p>Ein neues Rennspiel ist in Planung.</p>
+    <button class="play" disabled>BALD VERFÜGBAR</button>
+   </div>
+  </div>
+
+  <div class="card soon">
+   <div class="game-art">🎮</div>
+   <div class="card-content">
+    <h3>More Games</h3>
+    <p>Weitere spannende Spiele kommen bald!</p>
+    <button class="play" disabled>BALD VERFÜGBAR</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <h2>ABOUT <span style="color:#d58aff">MOODY GAMES</span></h2>
+ <p>Willkommen bei Moody Games! Hier findest du eigene Browsergames, die du direkt spielen kannst. Keine Installation notwendig. Viel Spaß!</p>
+</section>
+
+<footer>© 2026 MOODY GAMES · MADE FOR GAMERS</footer>
+
+<div id="player">
+ <div class="player-top">
+  <strong style="color:#d58aff;font-size:20px">MOODY GAMES</strong>
+  <button class="close" onclick="closeGame()">✕ ZURÜCK</button>
+ </div>
+ <div class="game-box">
+  <h2 style="color:#d58aff">GOOFY BIRD</h2>
+  <canvas id="game" width="360" height="600"></canvas>
+  <p class="game-hint">TIPPE ZUM FLIEGEN · VERMEIDE DIE RÖHREN</p>
+ </div>
+</div>
+
+<script>
+function openGame(){
+ document.getElementById("player").style.display="block";
+ document.body.style.overflow="hidden";
+ startGame();
+}
+function closeGame(){
+ document.getElementById("player").style.display="none";
+ document.body.style.overflow="";
+ stopGame();
+}
+
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+const W=360,H=600;
+
+let bird,pipes,score,best=Number(localStorage.getItem("moodyBirdBest"))||0;
+let playing=false,gameOver=false,frame=0,lastTime=0,raf=null;
+
+const stars=Array.from({length:55},()=>({
+ x:Math.random()*W,y:Math.random()*H,s:Math.random()*2+0.5
+}));
+
+function reset(){
+ bird={x:85,y:280,v:0};
+ pipes=[];score=0;playing=false;gameOver=false;frame=0;
+ lastTime=0;draw();
+}
+
+function flap(){
+ if(gameOver){reset();playing=true;bird.v=-6;return}
+ playing=true;bird.v=-6.5;
+}
+
+canvas.addEventListener("pointerdown",e=>{
+ e.preventDefault();flap();
+});
+
+function key(e){
+ if(e.code==="Space"||e.code==="ArrowUp"){
+  if(document.getElementById("player").style.display!=="none"){
+   e.preventDefault();flap();
+  }
+ }
+}
+document.addEventListener("keydown",key);
+
+function background(){
+ let g=ctx.createLinearGradient(0,0,0,H);
+ g.addColorStop(0,"#16052f");
+ g.addColorStop(.55,"#37105c");
+ g.addColorStop(1,"#10051f");
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+
+ stars.forEach((s,i)=>{
+  ctx.globalAlpha=.5+Math.sin(frame*.04+i)*.35;
+  ctx.fillStyle="white";ctx.fillRect(s.x,s.y,s.s,s.s);
+ });
+ ctx.globalAlpha=1;
+
+ ctx.fillStyle="#542077";
+ ctx.beginPath();
+ ctx.moveTo(0,480);ctx.lineTo(80,410);
+ ctx.lineTo(160,480);ctx.lineTo(250,400);
+ ctx.lineTo(360,480);ctx.lineTo(360,600);
+ ctx.lineTo(0,600);ctx.fill();
+ ctx.fillStyle="#35104f";ctx.fillRect(0,530,W,70);
+}
+
+function drawPipe(p){
+ ctx.shadowBlur=18;ctx.shadowColor="#d000ff";
+ let g=ctx.createLinearGradient(p.x,0,p.x+55,0);
+ g.addColorStop(0,"#6200a8");
+ g.addColorStop(.5,"#dc64ff");
+ g.addColorStop(1,"#6b00b5");
+ ctx.fillStyle=g;
+ ctx.fillRect(p.x,0,55,p.top);
+ ctx.fillRect(p.x-5,p.top-22,65,22);
+ ctx.fillRect(p.x,p.bottom,55,H-p.bottom);
+ ctx.fillRect(p.x-5,p.bottom,65,22);
+ ctx.shadowBlur=0;
+ ctx.strokeStyle="#f0b4ff";ctx.lineWidth=2;
+ ctx.strokeRect(p.x,0,55,p.top);
+ ctx.strokeRect(p.x,p.bottom,55,H-p.bottom);
+}
+
+function drawBird(){
+ ctx.save();ctx.translate(bird.x,bird.y);
+ ctx.rotate(Math.min(Math.PI/4,bird.v*.055));
+ ctx.shadowBlur=18;ctx.shadowColor="#ffe600";
+ ctx.fillStyle="#ffe600";ctx.fillRect(-15,-12,29,24);
+ ctx.fillStyle="#ffb800";ctx.fillRect(-13,5,23,8);
+ ctx.fillStyle="white";ctx.fillRect(5,-9,8,8);
+ ctx.fillStyle="#111";ctx.fillRect(9,-7,3,4);
+ ctx.fillStyle="#ff7900";ctx.fillRect(12,1,13,7);
+ ctx.fillStyle="white";ctx.fillRect(-11,-7,7,5);
+ ctx.shadowBlur=0;ctx.restore();
+}
+
+function text(t,x,y,size,color,align="center"){
+ ctx.textAlign=align;ctx.font="bold "+size+"px Arial";
+ ctx.shadowBlur=12;ctx.shadowColor=color;
+ ctx.fillStyle=color;ctx.fillText(t,x,y);ctx.shadowBlur=0;
+}
+
+function hud(){
+ text(String(score),W/2,55,38,"white");
+ text("SCORE",W/2,75,12,"#dba5ff");
+ text("BEST: "+best,W-15,32,15,"#ffe600","right");
+}
+
+function overlay(title,subtitle){
+ ctx.fillStyle="rgba(10,0,25,.78)";
+ ctx.fillRect(0,0,W,H);
+ text(title,W/2,245,34,"#e4a0ff");
+ text(subtitle,W/2,290,17,"white");
+ text("SCORE: "+score,W/2,345,22,"#ffe600");
+ text("BEST: "+best,W/2,380,19,"#dba5ff");
+ text(gameOver?"TIPPE ZUM NEUSTART":"TIPPE ZUM STARTEN",
+ W/2,445,15,"white");
+}
+
+function draw(){
+ background();
+ pipes.forEach(drawPipe);
+ drawBird();hud();
+ if(!playing&&!gameOver)overlay("GOOFY BIRD","Bereit?");
+ if(gameOver)overlay("GAME OVER","Geschafft: "+score);
+}
+
+function endGame(){
+ playing=false;gameOver=true;
+ if(score>best){
+  best=score;
+  localStorage.setItem("moodyBirdBest",String(best));
+ }
+ draw();
+}
+
+function update(dt){
+ if(!playing)return;
+ frame+=dt;
+ let speed=Math.min(7,2.5+score*.15);
+ bird.v+=.32*dt;bird.y+=bird.v*dt;
+
+ if(frame>90){
+  let gap=Math.max(125,165-score*1.2);
+  let top=65+Math.random()*(H-gap-180);
+  pipes.push({x:W+10,top,bottom:top+gap,passed:false});
+  frame=0;
+ }
+
+ pipes.forEach(p=>{
+  p.x-=speed*dt;
+  if(!p.passed&&p.x+55<bird.x){
+   p.passed=true;score++;
+   if(score>best){
+    best=score;
+    localStorage.setItem("moodyBirdBest",String(best));
+   }
+  }
+  let hitX=bird.x+12>p.x&&bird.x-12<p.x+55;
+  let hitY=bird.y-12<p.top||bird.y+12>p.bottom;
+  if(hitX&&hitY)endGame();
+ });
+
+ pipes=pipes.filter(p=>p.x>-70);
+ if(bird.y>H-25||bird.y<0)endGame();
+}
+
+function loop(t){
+ if(document.getElementById("player").style.display==="none"){
+  raf=null;return;
+ }
+ let dt=lastTime?Math.min((t-lastTime)/16.67,2):1;
+ lastTime=t;
+ update(dt);draw();
+ raf=requestAnimationFrame(loop);
+}
+
+function startGame(){
+ stopGame();reset();
+ raf=requestAnimationFrame(loop);
+}
+function stopGame(){
+ if(raf!==null)cancelAnimationFrame(raf);
+ raf=null;playing=false;lastTime=0;
+}
+</script>
+</body>
+</html>
